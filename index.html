@@ -5014,7 +5014,7 @@ function stopLonLonBgmImmediate() {
 
 function updateLonLonBgm(dt = 1) {
   let targetVol = 0;
-  const inLonLonRanch = (gameState === STATE.READY || gameState === STATE.PLAYING)
+  const inLonLonRanch = !prologueActive && !window.goronVillageActive && (gameState === STATE.READY || gameState === STATE.PLAYING)
     && startBiomeIdx === 1
     && getBiome().id === 'lon_lon_ranch';
   if (!muted && inLonLonRanch && audioCtx && lonLonBgmBuffer) {
@@ -5095,7 +5095,7 @@ function stopHyruleFieldBgmImmediate() {
 
 function updateHyruleFieldBgm(dt = 1) {
   let targetVol = 0;
-  const inHyruleField = (gameState === STATE.READY || gameState === STATE.PLAYING)
+  const inHyruleField = !prologueActive && !window.goronVillageActive && (gameState === STATE.READY || gameState === STATE.PLAYING)
     && startBiomeIdx === 1
     && getBiome().id === 'hyrule_field';
   if (!muted && inHyruleField && audioCtx && hyruleFieldBgmBuffer) {
@@ -5176,7 +5176,7 @@ function stopGoronValleyBgmImmediate() {
 
 function updateGoronValleyBgm(dt = 1) {
   let targetVol = 0;
-  const inGoronValley = (gameState === STATE.READY || gameState === STATE.PLAYING)
+  const inGoronValley = !prologueActive && !window.goronVillageActive && (gameState === STATE.READY || gameState === STATE.PLAYING)
     && startBiomeIdx === 1
     && getBiome().id === 'goron_valley';
   if (!muted && inGoronValley && audioCtx && goronValleyBgmBuffer) {
@@ -5683,7 +5683,7 @@ function stopKokiriBgmImmediate() {
 
 function updateKokiriBgm(dt = 1) {
   let targetVol = 0;
-  const inKokiriForest = (gameState === STATE.READY || gameState === STATE.PLAYING)
+  const inKokiriForest = !prologueActive && !window.goronVillageActive && (gameState === STATE.READY || gameState === STATE.PLAYING)
     && startBiomeIdx === 0
     && getBiome().id === 'kokiri_village';
   if (!muted && inKokiriForest && audioCtx && kokiriBgmBuffer) {
@@ -5768,7 +5768,7 @@ function stopLostWoodsBgmImmediate() {
 
 function updateLostWoodsBgm(dt = 1) {
   let targetVol = 0;
-  const inLostWoods = (gameState === STATE.READY || gameState === STATE.PLAYING)
+  const inLostWoods = !prologueActive && !window.goronVillageActive && (gameState === STATE.READY || gameState === STATE.PLAYING)
     && startBiomeIdx === 0
     && getBiome().id === 'kokiri_lost_woods';
   if (!muted && inLostWoods && audioCtx && lostWoodsBgmBuffer) {
@@ -5855,7 +5855,7 @@ function stopForestTempleBgmImmediate() {
 
 function updateForestTempleBgm(dt = 1) {
   let targetVol = 0;
-  const inForestTemple = (gameState === STATE.READY || gameState === STATE.PLAYING)
+  const inForestTemple = !prologueActive && !window.goronVillageActive && (gameState === STATE.READY || gameState === STATE.PLAYING)
     && startBiomeIdx === 0
     && getBiome().id === 'kokiri_temple';
   if (!muted && inForestTemple && audioCtx && forestTempleBgmBuffer) {
@@ -5936,7 +5936,7 @@ function stopGohmaBgmImmediate() {
 
 function updateGohmaBgm(dt = 1) {
   let targetVol = 0;
-  const inGohmaFight = (gameState === STATE.READY || gameState === STATE.PLAYING)
+  const inGohmaFight = !prologueActive && !window.goronVillageActive && (gameState === STATE.READY || gameState === STATE.PLAYING)
     && startBiomeIdx === 0
     && getBiome().id === 'kokiri_boss'
     && !gohma.defeated;
@@ -7687,7 +7687,7 @@ const WORLD_MAPS = [
     id: 'hyrule',
     name: 'Hyrule',
     mapSrc: WORLD_MAP_IMAGES.hyrule,
-    defaultAreaId: 'hyrule_field',
+    defaultAreaId: 'kokiri_forest',
     areas: [
       { id: 'kokiri_forest', name: 'Kokiri Forest', x: 0.175, y: 0.215, stageIdx: 0, available: true, pairedWith: 'lost_woods', required: true },
       { id: 'lost_woods', name: 'Lost Woods', x: 0.390, y: 0.220, stageIdx: 1, available: true, unlockedByOwl: true, required: true },
@@ -7735,7 +7735,12 @@ function getWorldProgress(worldId) {
   }
   if (worldId === 'hyrule') {
     const hProg = saveData.worldProgress.hyrule;
-    if (!hProg.unlockedAreas.includes('hyrule_field')) hProg.unlockedAreas.push('hyrule_field');
+    if (!hProg.unlockedAreas.includes('lon_lon_ranch')) hProg.unlockedAreas.push('lon_lon_ranch');
+    if (!hProg.completedAreas.includes('lon_lon_ranch')) {
+      hProg.unlockedAreas = hProg.unlockedAreas.filter((id) => id !== 'hyrule_field');
+    } else if (!hProg.unlockedAreas.includes('hyrule_field')) {
+      hProg.unlockedAreas.push('hyrule_field');
+    }
     if (!hProg.completedAreas.includes('hyrule_field')) {
       hProg.unlockedAreas = hProg.unlockedAreas.filter((id) => id !== 'goron_valley');
     } else if (!hProg.unlockedAreas.includes('goron_valley')) {
@@ -15510,6 +15515,8 @@ function launchHyrulePrologue(slotIdx, startRoomKey = null) {
   persistSave();
   prologueActive = true;
   prologuePendingWarpRoom = startRoomKey || null;
+  if (typeof gameState !== 'undefined' && typeof STATE !== 'undefined') gameState = STATE.MENU;
+  if (typeof syncOverlays === 'function') syncOverlays();
   if (typeof stopAllBgmImmediate === 'function') stopAllBgmImmediate();
   if (typeof stopMenuBgm === 'function') stopMenuBgm();
   if (!prologueOverlayEl || !prologueIframeEl) {
