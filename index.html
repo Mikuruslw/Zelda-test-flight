@@ -4970,7 +4970,7 @@ function updateSkullKidAudio(dt = 1) {
 }
 
 
-const LON_LON_BGM_URL = "";
+const LON_LON_BGM_URL = "assets/asset_0026.mp3";
 let lonLonBgmBuffer = null;
 let lonLonBgmDecoding = false;
 let lonLonBgmSource = null;
@@ -5639,7 +5639,7 @@ function updateTitleBgm(dt = 1) {
   }
 }
 
-const KOKIRI_BGM_URL = "";
+const KOKIRI_BGM_URL = "assets/asset_0029.mp3";
 let kokiriBgmBuffer = null;
 let kokiriBgmDecoding = false;
 let kokiriBgmSource = null;
@@ -5724,7 +5724,7 @@ function updateKokiriBgm(dt = 1) {
   }
 }
 
-const LOST_WOODS_BGM_URL = "";
+const LOST_WOODS_BGM_URL = "assets/asset_0030.mp3";
 let lostWoodsBgmBuffer = null;
 let lostWoodsBgmDecoding = false;
 let lostWoodsBgmSource = null;
@@ -5811,7 +5811,7 @@ function updateLostWoodsBgm(dt = 1) {
   }
 }
 
-const FOREST_TEMPLE_BGM_URL = "";
+const FOREST_TEMPLE_BGM_URL = "assets/asset_0031.mp3";
 let forestTempleBgmBuffer = null;
 let forestTempleBgmDecoding = false;
 let forestTempleBgmSource = null;
@@ -5892,7 +5892,7 @@ function updateForestTempleBgm(dt = 1) {
   }
 }
 
-const GOHMA_BGM_URL = "";
+const GOHMA_BGM_URL = "assets/asset_0032.mp3";
 let gohmaBgmBuffer = null;
 let gohmaBgmDecoding = false;
 let gohmaBgmSource = null;
@@ -6459,6 +6459,7 @@ let gameState = STATE.TITLE;
 let frameCount = 0;
 let score = 0;
 let rupees = 0;
+let runRupees = 0;
 const STARTING_HEARTS = 3;
 const MAX_HEARTS_CAP = 10;
 let maxHearts = STARTING_HEARTS;
@@ -7565,7 +7566,8 @@ function resetGame() {
   else { gamePaused = false; pauseMenuOpen = false; }
   const _im = document.getElementById('inventory-modal'); if (_im) _im.classList.add('hidden');
   score = 0;
-  rupees = 0;
+  rupees = (typeof saveData !== 'undefined' && saveData && typeof saveData.bankedRupees === 'number') ? saveData.bankedRupees : 0;
+  runRupees = 0;
   currentBiomeIdx = startBiomeIdx;
   kokiriStageIdx = 0;
   hyruleStageIdx = 0;
@@ -7884,7 +7886,7 @@ function flap() {
 function triggerGameOver() {
   gameState = STATE.GAMEOVER;
   gameOverTime = performance.now();
-  saveData.bankedRupees += rupees;
+  saveData.bankedRupees = rupees;
   const lvlSave = getLevelSave(BIOMES[startBiomeIdx].id);
   if (score > (lvlSave.bestScore || 0)) {
     lvlSave.bestScore = score;
@@ -7911,7 +7913,7 @@ function triggerGameOver() {
 function triggerLevelClear() {
   gameState = STATE.LEVEL_COMPLETE;
   gameOverTime = performance.now();
-  saveData.bankedRupees += rupees;
+  saveData.bankedRupees = rupees;
   const lvlSave = getLevelSave(BIOMES[startBiomeIdx].id);
   if (score > (lvlSave.bestScore || 0)) {
     lvlSave.bestScore = score;
@@ -10949,6 +10951,11 @@ function update(dt = 1) {
       if (RUPEE_DEFS[pk.type]) {
         const def = RUPEE_DEFS[pk.type];
         rupees += def.val;
+        runRupees += def.val;
+        if (typeof saveData !== 'undefined' && saveData) {
+          saveData.bankedRupees = rupees;
+          if (typeof persistSave === 'function') persistSave();
+        }
         sfxRupee(def.val >= 5);
         spawnParticles(pk.x, py, def.particle, def.val >= 20 ? 15 : 8);
         if (def.val >= 20) {
@@ -11021,9 +11028,9 @@ function update(dt = 1) {
           maxLife: 58
         });
       }
-      if (startBiomeIdx !== 0 && rupees >= nextHeartContainerAt) {
+      if (startBiomeIdx !== 0 && runRupees >= nextHeartContainerAt) {
         pendingHeartContainer = true;
-        nextHeartContainerAt = (Math.floor(rupees / 20) + 1) * 20;
+        nextHeartContainerAt = (Math.floor(runRupees / 20) + 1) * 20;
       }
       pickups.splice(i, 1);
       continue;
@@ -13923,6 +13930,7 @@ document.getElementById('btn-play').addEventListener('click', () => startGame(0)
           const grant = Number(btn.dataset.devRupees) || 500;
           if (typeof saveData !== 'undefined' && saveData) {
             saveData.bankedRupees = (saveData.bankedRupees || 0) + grant;
+            rupees = saveData.bankedRupees;
             if (typeof persistSave === 'function') persistSave();
           }
           if (typeof syncGvHud === 'function') syncGvHud();
@@ -16659,17 +16667,19 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
       }
     }
 
-    const rupees = (typeof saveData !== 'undefined' && saveData && typeof saveData.bankedRupees === 'number') ? saveData.bankedRupees : 0;
-    if (rupees < item.price) {
+    const curRupees = (typeof saveData !== 'undefined' && saveData && typeof saveData.bankedRupees === 'number') ? saveData.bankedRupees : 0;
+    if (curRupees < item.price) {
       shopkeeperPose = 1;
       playGvTone(220, 0.09, 'sawtooth', 0.04, 0);
       setShopDialogue(`Not enough Rupees, brother! You need ${item.price} Rupees.`, false);
       return;
     }
 
-    saveData.bankedRupees = rupees - item.price;
+    saveData.bankedRupees = curRupees - item.price;
+    rupees = saveData.bankedRupees;
     const rVal = document.getElementById('gv-shop-rupees-val');
     if (rVal) rVal.textContent = String(saveData.bankedRupees);
+    syncGvHud();
 
     if (item.id === 'goron_tunic') {
       if (!Array.isArray(saveData.ownedTunics)) saveData.ownedTunics = ['green'];
