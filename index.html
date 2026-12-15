@@ -3627,9 +3627,13 @@ box-shadow: 0 0 8px rgba(245, 207, 107, 0.28);
          2px  0px 0 #0c1610;
       line-height: 1;
     }
-    #gv-hud-rupees svg {
-      width: 18px;
+    #gv-hud-rupees svg,
+    #gv-hud-rupees .gv-rupee-img,
+    #gv-shop-rupees .gv-rupee-img {
+      width: 22px;
       height: 22px;
+      object-fit: contain;
+      image-rendering: pixelated;
       filter: drop-shadow(0 2px 0 rgba(12, 22, 16, 0.75));
     }
     #gv-pause-btn {
@@ -4117,10 +4121,7 @@ box-shadow: 0 0 8px rgba(245, 207, 107, 0.28);
             </svg>
           </button>
           <div id="gv-shop-rupees">
-            <svg viewBox="0 0 12 16" width="14" height="18" shape-rendering="crispEdges">
-              <polygon points="6,1 10,5 10,11 6,15 2,11 2,5" fill="#2be85d" stroke="#0d4a1e" stroke-width="1"/>
-              <polygon points="6,3 8,5 8,10 6,12 4,10 4,5" fill="#7dff9f"/>
-            </svg>
+            <img class="gv-rupee-img" src="assets/assets_1_0058.png" alt="" />
             <span>&times; <span id="gv-shop-rupees-val">0</span></span>
           </div>
           <div id="gv-shop-dialogue"><div id="gv-shop-dlg-speaker">Goron Shopkeeper</div><div id="gv-shop-dlg-body"><span id="gv-shop-dlg-text">Welcome to the Goron Shop, brother!</span><button id="gv-shop-buy-btn" class="hidden" type="button">Buy</button></div></div>
@@ -4128,11 +4129,7 @@ box-shadow: 0 0 8px rgba(245, 207, 107, 0.28);
         <div id="gv-hud">
           <div id="gv-hud-hearts" aria-label="Hearts"></div>
           <div id="gv-hud-rupees" aria-label="Rupees">
-            <svg viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true">
-              <polygon points="6,0 11,4 11,12 6,16 1,12 1,4" fill="#1cd44d" stroke="#0c1610" stroke-width="1.3"/>
-              <polygon points="6,2 9,5 9,11 6,14 3,11 3,5" fill="#46f074"/>
-              <polygon points="4,5 6,3 6,12 4,10" fill="#a8ffc0"/>
-            </svg>
+            <img class="gv-rupee-img" src="assets/assets_1_0058.png" alt="" aria-hidden="true" />
             <span id="gv-hud-rupees-val">0</span>
           </div>
         </div>
@@ -4854,7 +4851,7 @@ const PX_SOUND_OFF = '<svg class="px-ico lg" viewBox="0 0 16 16" shape-rendering
 function syncMuteIcon() { if (muteBtn) muteBtn.innerHTML = muted ? PX_SOUND_OFF : PX_SOUND_ON; }
 syncMuteIcon();
 
-const SKULLKID_AUDIO_URL = "";
+const SKULLKID_AUDIO_URL = "assets/asset_0025.mp3";
 let skullKidBuffer = null;
 let skullKidDecoding = false;
 let skullKidSource = null;
@@ -6475,7 +6472,7 @@ const BIOMES = [
   {
     id: 'kokiri',
     name: 'KOKIRI FOREST',
-    bgSrc: "",
+    bgSrc: "assets/asset_0037.jpg",
     sky: ['#162d27', '#254a3a', '#396348'],
     groundBase: '#3d2817',
     groundTop: '#4d8c37',
@@ -6485,7 +6482,7 @@ const BIOMES = [
   {
     id: 'hyrule_field',
     name: 'LON LON RANCH',
-    bgSrc: "",
+    bgSrc: "assets/asset_0038.jpg",
     sky: ['#2968a8', '#5fa8d3', '#bfe3c0'],
     groundBase: '#5c4024',
     groundTop: '#4ea836',
@@ -6495,7 +6492,7 @@ const BIOMES = [
   {
     id: 'kakariko',
     name: 'KAKARIKO VILLAGE',
-    bgSrc: "",
+    bgSrc: "assets/asset_0039.jpg",
     sky: ['#38264f', '#9e4c49', '#eb9b54'],
     groundBase: '#4d443f',
     groundTop: '#7a6f67',
@@ -6505,7 +6502,7 @@ const BIOMES = [
   {
     id: 'death_mountain',
     name: 'DEATH MOUNTAIN',
-    bgSrc: "",
+    bgSrc: "assets/asset_0040.jpg",
     sky: ['#1f0b0d', '#5c1d16', '#a3391c'],
     groundBase: '#241413',
     groundTop: '#472622',
@@ -6515,7 +6512,7 @@ const BIOMES = [
   {
     id: 'zoras_domain',
     name: "ZORA'S DOMAIN",
-    bgSrc: "",
+    bgSrc: "assets/asset_0041.jpg",
     sky: ['#091e33', '#124c6b', '#268599'],
     groundBase: '#133a4f',
     groundTop: '#2b829c',
@@ -6525,7 +6522,7 @@ const BIOMES = [
   {
     id: 'gerudo_valley',
     name: 'GERUDO VALLEY',
-    bgSrc: "",
+    bgSrc: "assets/asset_0042.jpg",
     sky: ['#451b36', '#bd5732', '#f0b351'],
     groundBase: '#8c5a2b',
     groundTop: '#c98b42',
@@ -6535,7 +6532,7 @@ const BIOMES = [
   {
     id: 'hyrule_castle',
     name: 'HYRULE CASTLE',
-    bgSrc: "",
+    bgSrc: "assets/asset_0043.jpg",
     sky: ['#170914', '#331024', '#591a2e'],
     groundBase: '#1c1218',
     groundTop: '#36212c',
@@ -6568,7 +6565,7 @@ const KOKIRI_STAGES = [
   {
     id: 'kokiri_temple',
     name: 'INSIDE THE TEMPLE',
-    bgSrc: "",
+    bgSrc: "assets/asset_0044.jpg",
     sky: ['#18120e', '#2e2218', '#4a3525'],
     groundBase: '#261810',
     groundTop: '#473123',
@@ -6578,7 +6575,7 @@ const KOKIRI_STAGES = [
   {
     id: 'kokiri_boss',
     name: 'BOSS CHAMBER',
-    bgSrc: "",
+    bgSrc: "assets/asset_0045.jpg",
     sky: ['#1a0a10', '#38121c', '#541a26'],
     groundBase: '#211014',
     groundTop: '#4a1d28',
@@ -6594,7 +6591,7 @@ const HYRULE_FIELD_STAGES = [
   {
     id: 'lon_lon_ranch',
     name: 'LON LON RANCH',
-    bgSrc: "",
+    bgSrc: "assets/asset_0038.jpg",
     sky: ['#78b7e8', '#c6dced', '#f7dec4'],
     groundBase: '#3d2817',
     groundTop: '#4d8c37',
@@ -8909,7 +8906,7 @@ function spawnDinoObstacle() {
       dinoKind = 'gv_dodongo';
       spriteKey = 'gv_dodongo_0';
       w = 72; h = 48;
-      y = horizon - h + 3;
+      y = horizon - h + 5;
       speedBoost = 0;
       hitboxes = [{ dx: 12, y: y + 8, w: 48, h: 36 }];
     } else if (roll < 0.80) {
@@ -9222,23 +9219,27 @@ function spawnDinoObstacle() {
     spawnHeartPiece(spawnX + Math.round(w / 2), hpY, 'goron_valley_heart_piece');
     return;
   }
+  const isUnderJumpOrSky = isSkyEnemyObs || (((dinoKind === 'chuchu' || dinoKind === 'cucco' || dinoKind === 'gv_tektite') && chuCanJump) || dinoKind === 'archway');
+  const underY = (bId === 'goron_valley' && typeof getGroundY === 'function') ? (getGroundY(spawnX + Math.round(w / 2)) - 36) : (horizon - 36);
   const pickupRoll = Math.random();
   const heartChance = hearts < maxHearts ? 0.22 : 0.14;
   if (pickupRoll < heartChance) {
-    const heartY = isSkyEnemyObs ? horizon - 44 : ((((dinoKind === 'chuchu' || dinoKind === 'cucco' || dinoKind === 'gv_tektite') && chuCanJump) || dinoKind === 'archway') ? horizon - 58 : Math.max(120, y - 94));
+    const heartY = isUnderJumpOrSky ? underY : Math.max(120, y - 94);
     pickups.push({
       x: spawnX + Math.round(w / 2),
       y: heartY,
+      gvGroundOffset: (bId === 'goron_valley' && isUnderJumpOrSky) ? -36 : undefined,
       type: 'heart',
       bob: Math.random() * Math.PI * 2,
       collected: false
     });
   } else if (pickupRoll < 0.64) {
     const isBlue = Math.random() < 0.16;
-    const arcY = isSkyEnemyObs ? horizon - 44 : ((((dinoKind === 'chuchu' || dinoKind === 'cucco' || dinoKind === 'gv_tektite') && chuCanJump) || dinoKind === 'archway') ? horizon - 58 : Math.max(120, y - 94));
+    const arcY = isUnderJumpOrSky ? underY : Math.max(120, y - 94);
     pickups.push({
       x: spawnX + Math.round(w / 2),
       y: arcY,
+      gvGroundOffset: (bId === 'goron_valley' && isUnderJumpOrSky) ? -36 : undefined,
       type: isBlue ? 'blue_rupee' : 'green_rupee',
       bob: Math.random() * Math.PI * 2,
       collected: false
@@ -10931,6 +10932,9 @@ function update(dt = 1) {
       }
     } else {
       pk.x -= currentSpeed * dt;
+      if (typeof pk.gvGroundOffset === 'number' && startBiomeIdx === 1 && getBiome().id === 'goron_valley' && typeof getGroundY === 'function') {
+        pk.y = getGroundY(pk.x) + pk.gvGroundOffset;
+      }
       if (pk.type === 'heart_piece') {
         const hpDist = Math.hypot(player.x - pk.x, player.y - pk.y);
         const hpMagR = saveData.rupeeMagnet ? 120 : 60;
