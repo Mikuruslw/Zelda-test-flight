@@ -6690,7 +6690,7 @@ const BIOMES = [
   {
     id: 'kokiri',
     name: 'KOKIRI FOREST',
-    bgSrc: "",
+    bgSrc: "assets/asset_0037.jpg",
     sky: ['#162d27', '#254a3a', '#396348'],
     groundBase: '#3d2817',
     groundTop: '#4d8c37',
@@ -6700,7 +6700,7 @@ const BIOMES = [
   {
     id: 'hyrule_field',
     name: 'LON LON RANCH',
-    bgSrc: "",
+    bgSrc: "assets/asset_0038.jpg",
     sky: ['#2968a8', '#5fa8d3', '#bfe3c0'],
     groundBase: '#5c4024',
     groundTop: '#4ea836',
@@ -6710,7 +6710,7 @@ const BIOMES = [
   {
     id: 'kakariko',
     name: 'KAKARIKO VILLAGE',
-    bgSrc: "",
+    bgSrc: "assets/asset_0039.jpg",
     sky: ['#38264f', '#9e4c49', '#eb9b54'],
     groundBase: '#4d443f',
     groundTop: '#7a6f67',
@@ -6720,7 +6720,7 @@ const BIOMES = [
   {
     id: 'death_mountain',
     name: 'DEATH MOUNTAIN',
-    bgSrc: "",
+    bgSrc: "assets/asset_0040.jpg",
     sky: ['#1f0b0d', '#5c1d16', '#a3391c'],
     groundBase: '#241413',
     groundTop: '#472622',
@@ -6730,7 +6730,7 @@ const BIOMES = [
   {
     id: 'zoras_domain',
     name: "ZORA'S DOMAIN",
-    bgSrc: "",
+    bgSrc: "assets/asset_0041.jpg",
     sky: ['#091e33', '#124c6b', '#268599'],
     groundBase: '#133a4f',
     groundTop: '#2b829c',
@@ -6740,7 +6740,7 @@ const BIOMES = [
   {
     id: 'gerudo_valley',
     name: 'GERUDO VALLEY',
-    bgSrc: "",
+    bgSrc: "assets/asset_0042.jpg",
     sky: ['#451b36', '#bd5732', '#f0b351'],
     groundBase: '#8c5a2b',
     groundTop: '#c98b42',
@@ -6750,7 +6750,7 @@ const BIOMES = [
   {
     id: 'hyrule_castle',
     name: 'HYRULE CASTLE',
-    bgSrc: "",
+    bgSrc: "assets/asset_0043.jpg",
     sky: ['#170914', '#331024', '#591a2e'],
     groundBase: '#1c1218',
     groundTop: '#36212c',
@@ -6783,7 +6783,7 @@ const KOKIRI_STAGES = [
   {
     id: 'kokiri_temple',
     name: 'INSIDE THE TEMPLE',
-    bgSrc: "",
+    bgSrc: "assets/asset_0044.jpg",
     sky: ['#18120e', '#2e2218', '#4a3525'],
     groundBase: '#261810',
     groundTop: '#473123',
@@ -6793,7 +6793,7 @@ const KOKIRI_STAGES = [
   {
     id: 'kokiri_boss',
     name: 'BOSS CHAMBER',
-    bgSrc: "",
+    bgSrc: "assets/asset_0045.jpg",
     sky: ['#1a0a10', '#38121c', '#541a26'],
     groundBase: '#211014',
     groundTop: '#4a1d28',
@@ -6809,7 +6809,7 @@ const HYRULE_FIELD_STAGES = [
   {
     id: 'lon_lon_ranch',
     name: 'LON LON RANCH',
-    bgSrc: "",
+    bgSrc: "assets/asset_0038.jpg",
     sky: ['#78b7e8', '#c6dced', '#f7dec4'],
     groundBase: '#3d2817',
     groundTop: '#4d8c37',
@@ -16207,7 +16207,9 @@ function launchHyrulePrologue(slotIdx, startRoomKey = null) {
   setTimeout(() => {
     hideAllFileScreens();
     prologueOverlayEl.classList.remove('hidden');
-    prologueIframeEl.srcdoc = HYRULE_PROLOGUE_HTML;
+    const _proBase = window.location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
+    const _proHtmlWithBase = HYRULE_PROLOGUE_HTML.replace(/<head>/i, `<head><base href="${_proBase}">`);
+    prologueIframeEl.srcdoc = _proHtmlWithBase;
     setTimeout(() => {
       if (blackFadeEl) blackFadeEl.classList.remove('active');
     }, 80);
