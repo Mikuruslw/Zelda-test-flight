@@ -5744,7 +5744,7 @@ function tryStartTitleAudio() {
   const el = getTitleAudioEl();
   titleAudioFading = false;
   el.muted = false;
-  el.volume = 0.22 * getBgmScale();
+  el.volume = 0.075 * getBgmScale();
   if (el.paused) {
     const p = el.play();
     if (p && typeof p.then === 'function') {
@@ -5899,7 +5899,7 @@ function updateKokiriBgm(dt = 1) {
     && getBiome().id === 'kokiri_village');
   const phaseReady = (typeof window === 'undefined' || performance.now() >= (window.bgmPhaseInAt || 0));
   if (!muted && inKokiriForest && phaseReady && audioCtx && kokiriBgmBuffer) {
-    targetVol = (inTopDownKokiriVillage ? 0.35 : 0.068) * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
     if (skullKidPlaying && skullKidGain) {
       const skRatio = Math.min(1, Math.max(0, skullKidGain.gain.value / 0.75));
       targetVol *= Math.max(0.25, 1 - skRatio * 0.75);
