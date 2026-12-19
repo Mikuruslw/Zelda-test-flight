@@ -5098,7 +5098,7 @@ function updateLonLonBgm(dt = 1) {
     && startBiomeIdx === 1
     && getBiome().id === 'lon_lon_ranch';
   if (!muted && inLonLonRanch && audioCtx && lonLonBgmBuffer) {
-    targetVol = 0.34 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && lonLonBgmBuffer) {
@@ -5179,7 +5179,7 @@ function updateHyruleFieldBgm(dt = 1) {
     && startBiomeIdx === 1
     && getBiome().id === 'hyrule_field';
   if (!muted && inHyruleField && audioCtx && hyruleFieldBgmBuffer) {
-    targetVol = 0.30 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && hyruleFieldBgmBuffer) {
@@ -5260,7 +5260,7 @@ function updateGoronValleyBgm(dt = 1) {
     && startBiomeIdx === 1
     && getBiome().id === 'goron_valley';
   if (!muted && inGoronValley && audioCtx && goronValleyBgmBuffer) {
-    targetVol = 0.30 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && goronValleyBgmBuffer) {
@@ -5344,7 +5344,7 @@ function updateGoronVillageBgm(dt = 1) {
     && !window.goronSumoMatchActive;
   const phaseReady = (typeof window === 'undefined' || performance.now() >= (window.bgmPhaseInAt || 0));
   if (!muted && inGoronVillage && phaseReady && audioCtx && goronVillageBgmBuffer) {
-    targetVol = 0.55 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && goronVillageBgmBuffer) {
@@ -5425,7 +5425,7 @@ function updateGoronShopBgm(dt = 1) {
     && ((window.bgmTargetRoom || window.goronVillageRoom) === 'shop' || (window.bgmTargetRoom || window.goronVillageRoom) === 'kokiri_shop');
   const phaseReady = (typeof window === 'undefined' || performance.now() >= (window.bgmPhaseInAt || 0));
   if (!muted && inGoronShop && phaseReady && audioCtx && goronShopBgmBuffer) {
-    targetVol = 0.30 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && goronShopBgmBuffer) {
@@ -5506,7 +5506,7 @@ function updateGoronSumoBgm(dt = 1) {
     && window.goronVillageRoom === 'sumo'
     && !!window.goronSumoMatchActive;
   if (!muted && inGoronSumo && audioCtx && goronSumoBgmBuffer) {
-    targetVol = 0.30 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && goronSumoBgmBuffer) {
@@ -5630,7 +5630,7 @@ function updateShootingGalleryBgm(dt = 1) {
   const inShootingGallery = (typeof window !== 'undefined' && !!window.shootingGalleryActive);
   const phaseReady = (typeof window === 'undefined' || performance.now() >= (window.bgmPhaseInAt || 0));
   if (!muted && inShootingGallery && phaseReady && audioCtx && shootingGalleryBgmBuffer) {
-    targetVol = 0.32 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && shootingGalleryBgmBuffer) {
@@ -5717,7 +5717,7 @@ function getTitleAudioEl() {
   titleAudioEl = new Audio();
   titleAudioEl.loop = true;
   titleAudioEl.preload = 'auto';
-  titleAudioEl.volume = 0.22 * getBgmScale();
+  titleAudioEl.volume = 0.075 * getBgmScale();
   titleAudioEl.src = TITLE_BGM_URL;
   titleAudioEl.addEventListener('canplaythrough', () => {
     if (isOnTitleStartScreen() && !muted && titleAudioEl.paused && !titleAudioFading) {
@@ -5800,7 +5800,7 @@ function updateTitleBgm(dt = 1) {
     if (!onStart || muted || getBgmScale() <= 0.002) {
       if (!titleAudioEl.paused) stopTitleAudioFade();
     } else {
-      titleAudioEl.volume = 0.22 * getBgmScale();
+      titleAudioEl.volume = 0.075 * getBgmScale();
       if (titleAudioEl.paused && titleAudioUnlocked && !titleAudioFading) {
         titleAudioEl.play().catch(() => {});
       }
@@ -5809,7 +5809,7 @@ function updateTitleBgm(dt = 1) {
   let targetVol = 0;
   const onTitleOrMenu = onStart && (!titleAudioEl || titleAudioEl.paused);
   if (!muted && onTitleOrMenu && audioCtx && titleBgmBuffer) {
-    targetVol = 0.24 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
   if (targetVol > 0) {
     if (!titleBgmPlaying && audioCtx.state === 'running') {
@@ -5984,7 +5984,7 @@ function updateLostWoodsBgm(dt = 1) {
     && startBiomeIdx === 0
     && getBiome().id === 'kokiri_lost_woods';
   if (!muted && inLostWoods && audioCtx && lostWoodsBgmBuffer) {
-    targetVol = 0.036 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
     if (skullKidPlaying && skullKidGain) {
       const skRatio = Math.min(1, Math.max(0, skullKidGain.gain.value / 0.75));
       targetVol *= Math.max(0.65, 1 - skRatio * 0.35);
@@ -6071,7 +6071,7 @@ function updateForestTempleBgm(dt = 1) {
     && startBiomeIdx === 0
     && getBiome().id === 'kokiri_temple';
   if (!muted && inForestTemple && audioCtx && forestTempleBgmBuffer) {
-    targetVol = 0.055 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && forestTempleBgmBuffer) {
@@ -6153,7 +6153,7 @@ function updateGohmaBgm(dt = 1) {
     && getBiome().id === 'kokiri_boss'
     && !gohma.defeated;
   if (!muted && inGohmaFight && audioCtx && gohmaBgmBuffer) {
-    targetVol = 0.070 * getBgmScale();
+    targetVol = 0.075 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && gohmaBgmBuffer) {
@@ -6615,7 +6615,7 @@ function setSoundEnabled(enabled) {
 function applyVolumeLive() {
   const bgmScale = getBgmScale();
   if (titleAudioEl && !titleAudioEl.paused) {
-    titleAudioEl.volume = 0.22 * bgmScale;
+    titleAudioEl.volume = 0.075 * bgmScale;
   }
   if (audioCtx) {
     const now = audioCtx.currentTime;
@@ -6623,40 +6623,40 @@ function applyVolumeLive() {
       menuBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (lonLonBgmGain && lonLonBgmPlaying) {
-      lonLonBgmGain.gain.setTargetAtTime(0.34 * bgmScale, now, 0.03);
+      lonLonBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (hyruleFieldBgmGain && hyruleFieldBgmPlaying) {
-      hyruleFieldBgmGain.gain.setTargetAtTime(0.30 * bgmScale, now, 0.03);
+      hyruleFieldBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (goronValleyBgmGain && goronValleyBgmPlaying) {
-      goronValleyBgmGain.gain.setTargetAtTime(0.30 * bgmScale, now, 0.03);
+      goronValleyBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (goronVillageBgmGain && goronVillageBgmPlaying) {
-      goronVillageBgmGain.gain.setTargetAtTime(0.55 * bgmScale, now, 0.03);
+      goronVillageBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (goronShopBgmGain && goronShopBgmPlaying) {
-      goronShopBgmGain.gain.setTargetAtTime(0.30 * bgmScale, now, 0.03);
+      goronShopBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (goronSumoBgmGain && goronSumoBgmPlaying) {
-      goronSumoBgmGain.gain.setTargetAtTime(0.30 * bgmScale, now, 0.03);
+      goronSumoBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (shootingGalleryBgmGain && shootingGalleryBgmPlaying) {
-      shootingGalleryBgmGain.gain.setTargetAtTime(0.32 * bgmScale, now, 0.03);
+      shootingGalleryBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (kokiriBgmGain && kokiriBgmPlaying) {
-      kokiriBgmGain.gain.setTargetAtTime(0.068 * bgmScale, now, 0.03);
+      kokiriBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (lostWoodsBgmGain && lostWoodsBgmPlaying) {
-      lostWoodsBgmGain.gain.setTargetAtTime(0.036 * bgmScale, now, 0.03);
+      lostWoodsBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (forestTempleBgmGain && forestTempleBgmPlaying) {
-      forestTempleBgmGain.gain.setTargetAtTime(0.055 * bgmScale, now, 0.03);
+      forestTempleBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (gohmaBgmGain && gohmaBgmPlaying) {
-      gohmaBgmGain.gain.setTargetAtTime(0.070 * bgmScale, now, 0.03);
+      gohmaBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (titleBgmGain && titleBgmPlaying) {
-      titleBgmGain.gain.setTargetAtTime(0.24 * bgmScale, now, 0.03);
+      titleBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
   }
 }
