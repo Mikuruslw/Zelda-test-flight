@@ -8226,25 +8226,28 @@ function triggerLevelClear() {
     isNewBest = true;
   }
   if (startBiomeIdx === 0) {
-    if (typeof kokiriStageIdx === 'undefined' || kokiriStageIdx === 0) {
-      completeWorldArea('hyrule', 'kokiri_forest');
-    } else if (kokiriStageIdx === 1) {
+    completeWorldArea('hyrule', 'kokiri_forest');
+    if (typeof kokiriStageIdx !== 'undefined' && kokiriStageIdx >= 1) {
       completeWorldArea('hyrule', 'lost_woods');
-    } else if (kokiriStageIdx === 2) {
+    }
+    if (typeof kokiriStageIdx !== 'undefined' && kokiriStageIdx >= 2) {
       completeWorldArea('hyrule', 'kokiri_temple');
-    } else if (kokiriStageIdx === 3) {
+    }
+    if (typeof kokiriStageIdx !== 'undefined' && kokiriStageIdx >= 3) {
       completeWorldArea('hyrule', 'kokiri_boss');
       saveData.gohmaDefeated = true;
-      unlockWorldArea('hyrule', 'lon_lon_ranch');
     }
+    getWorldProgress('hyrule');
   } else if (startBiomeIdx === 1) {
     if (hyruleStageIdx === 0) {
       completeWorldArea('hyrule', 'lon_lon_ranch');
     } else if (hyruleStageIdx === 1) {
+      completeWorldArea('hyrule', 'lon_lon_ranch');
       completeWorldArea('hyrule', 'hyrule_field');
     } else if (hyruleStageIdx === 2) {
       completeWorldArea('hyrule', 'goron_valley');
     }
+    getWorldProgress('hyrule');
   }
   persistSave();
   const lcTitle = levelCompleteOverlay ? levelCompleteOverlay.querySelector('h2') : null;
@@ -10071,6 +10074,9 @@ function update(dt = 1) {
     const targetStage = score < 25 ? 0 : score < 65 ? 1 : score < 90 ? 2 : 3;
     if (targetStage > kokiriStageIdx) {
       kokiriStageIdx = targetStage;
+      if (kokiriStageIdx >= 1) completeWorldArea('hyrule', 'kokiri_forest');
+      if (kokiriStageIdx >= 2) completeWorldArea('hyrule', 'lost_woods');
+      if (kokiriStageIdx >= 3) completeWorldArea('hyrule', 'kokiri_temple');
       biomeBanner = { text: KOKIRI_STAGES[kokiriStageIdx].name, timer: 130 };
       sfxHeartContainer();
     }
@@ -10079,6 +10085,7 @@ function update(dt = 1) {
       const targetStage = score < 30 ? 0 : 1;
       if (targetStage > hyruleStageIdx) {
         hyruleStageIdx = targetStage;
+        if (hyruleStageIdx >= 1) completeWorldArea('hyrule', 'lon_lon_ranch');
         biomeBanner = { text: HYRULE_FIELD_STAGES[hyruleStageIdx].name, timer: 130 };
         sfxHeartContainer();
       }
