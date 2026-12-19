@@ -1087,6 +1087,8 @@ cursor: not-allowed;
     .wm-node.locked.shake {
 animation: wmNodeShake 0.28s ease;
     }
+    .wm-node.needs-tunic { width: 24px; height: 24px; background: radial-gradient(circle at 35% 35%, #ffc0c0 0%, #e53935 65%, #8b1111 100%); box-shadow: 0 2px 0 rgba(0,0,0,0.65), 0 0 0 2px rgba(255, 110, 110, 0.55); filter: none; opacity: 1; cursor: not-allowed; }
+    .wm-node.needs-tunic.shake { animation: wmNodeShake 0.28s ease; }
     @keyframes wmNodeShake {
 0%, 100% { transform: translate(-50%, -50%); }
 25% { transform: translate(calc(-50% - 3px), -50%); }
@@ -7945,16 +7947,16 @@ const WORLD_MAPS = [
     areas: [
       { id: 'kokiri_forest', name: 'Kokiri Forest', x: 0.175, y: 0.215, stageIdx: 0, available: true, pairedWith: 'goron_valley', required: true },
       { id: 'kokiri_village', name: 'Kokiri Village', x: 0.255, y: 0.275, stageIdx: 98, mode: 'kokiri_village', available: true, required: true },
-      { id: 'lost_woods', name: 'Lost Woods', x: 0.390, y: 0.220, stageIdx: 1, available: false, unlockedByOwl: true, required: false },
-      { id: 'lon_lon_ranch', name: 'Lon Lon Ranch', x: 0.245, y: 0.455, stageIdx: 0, biomeIdx: 1, available: false, required: false },
-      { id: 'hyrule_field', name: 'Hyrule Field', x: 0.360, y: 0.545, stageIdx: 1, biomeIdx: 1, available: false, required: false },
+      { id: 'lost_woods', name: 'Lost Woods', x: 0.390, y: 0.220, stageIdx: 1, available: true, required: false },
+      { id: 'lon_lon_ranch', name: 'Lon Lon Ranch', x: 0.245, y: 0.455, stageIdx: 0, biomeIdx: 1, available: true, required: false },
+      { id: 'hyrule_field', name: 'Hyrule Field', x: 0.360, y: 0.545, stageIdx: 1, biomeIdx: 1, available: true, required: false },
       { id: 'goron_valley', name: 'Goron Valley', x: 0.595, y: 0.230, stageIdx: 2, biomeIdx: 1, available: true, pairedWith: 'goron_village', required: true },
       { id: 'goron_village', name: 'Goron Village', x: 0.745, y: 0.235, stageIdx: 99, mode: 'goron_village', available: true, required: true },
-      { id: 'death_mountain', name: 'Death Mountain', x: 0.705, y: 0.085, stageIdx: 3, available: false, unlockedByRuby: true, required: true },
+      { id: 'death_mountain', name: 'Death Mountain', x: 0.705, y: 0.085, stageIdx: 3, available: true, unlockedByRuby: true, required: true },
       { id: 'zoras_domain', name: "Zora's Domain", x: 0.805, y: 0.480, stageIdx: null, available: false, pairedWith: 'lake_hylia', required: true },
       { id: 'lake_hylia', name: 'Lake Hylia', x: 0.560, y: 0.750, stageIdx: null, available: false, unlockedByOwl: true, required: true },
       { id: 'gerudo_valley', name: 'Gerudo Valley', x: 0.160, y: 0.755, stageIdx: null, available: false, required: true },
-      { id: 'ganons_castle', name: "Hyrule Castle (Ganon's Castle)", x: 0.515, y: 0.455, stageIdx: null, available: false, required: true }
+      { id: 'ganons_castle', name: "Hyrule Castle", x: 0.515, y: 0.455, stageIdx: null, available: false, required: true }
     ]
   },
   {
@@ -7990,28 +7992,30 @@ function getWorldProgress(worldId) {
   }
   if (worldId === 'hyrule') {
     const hProg = saveData.worldProgress.hyrule;
-    hProg.unlockedAreas = hProg.unlockedAreas.filter((id) => id !== 'hyrule_field' && id !== 'lon_lon_ranch');
-    if (!hProg.unlockedAreas.includes('kokiri_forest')) hProg.unlockedAreas.push('kokiri_forest');
-    if (!hProg.completedAreas.includes('kokiri_forest')) {
-      hProg.unlockedAreas = hProg.unlockedAreas.filter((id) => id !== 'kokiri_village');
-    } else if (!hProg.unlockedAreas.includes('kokiri_village')) {
-      hProg.unlockedAreas.push('kokiri_village');
-    }
-    if (!hProg.completedAreas.includes('kokiri_forest')) {
-      hProg.unlockedAreas = hProg.unlockedAreas.filter((id) => id !== 'goron_valley');
-    } else if (!hProg.unlockedAreas.includes('goron_valley')) {
-      hProg.unlockedAreas.push('goron_valley');
-    }
-    if (!hProg.completedAreas.includes('goron_valley')) {
-      hProg.unlockedAreas = hProg.unlockedAreas.filter((id) => id !== 'goron_village');
-    } else if (!hProg.unlockedAreas.includes('goron_village')) {
-      hProg.unlockedAreas.push('goron_village');
-    }
-    if (hasDeathMountainReqs()) {
-      if (!hProg.unlockedAreas.includes('death_mountain')) hProg.unlockedAreas.push('death_mountain');
-    } else {
-      hProg.unlockedAreas = hProg.unlockedAreas.filter((id) => id !== 'death_mountain');
-    }
+    const done = (id) => hProg.completedAreas.includes(id);
+    const setUnlocked = (id, allow) => {
+      if (allow) {
+        if (!hProg.unlockedAreas.includes(id)) hProg.unlockedAreas.push(id);
+      } else {
+        hProg.unlockedAreas = hProg.unlockedAreas.filter((x) => x !== id);
+      }
+    };
+    // Exact progression chain:
+    // 1. Kokiri Forest always unlocked; beating it unlocks Kokiri Village & Lost Woods
+    setUnlocked('kokiri_forest', true);
+    setUnlocked('kokiri_village', done('kokiri_forest'));
+    setUnlocked('lost_woods', done('kokiri_forest'));
+    // 2. Defeating Gohma (kokiri_boss) unlocks Lon Lon Ranch
+    const gohmaBeaten = done('kokiri_boss') || !!saveData.gohmaDefeated;
+    setUnlocked('lon_lon_ranch', gohmaBeaten);
+    // 3. Beating Lon Lon Ranch unlocks Hyrule Field
+    setUnlocked('hyrule_field', done('lon_lon_ranch'));
+    // 4. Beating Hyrule Field unlocks Goron Valley
+    setUnlocked('goron_valley', done('hyrule_field'));
+    // 5. Beating Goron Valley unlocks Goron Village
+    setUnlocked('goron_village', done('goron_valley'));
+    // 6. Possessing Goron's Ruby unlocks Death Mountain on the map (RED dot until wearing red tunic)
+    setUnlocked('death_mountain', hasGoronRuby());
   }
   return saveData.worldProgress[worldId];
 }
@@ -8022,10 +8026,18 @@ function isHyruleComplete() {
   return hyrule.areas.every((a) => !a.required || (a.available && prog.completedAreas.includes(a.id)));
 }
 
-function hasDeathMountainReqs() {
-  return typeof saveData !== 'undefined' && saveData && !!saveData.goronRuby
+function hasGoronRuby() {
+  return typeof saveData !== 'undefined' && saveData && !!saveData.goronRuby;
+}
+
+function isWearingGoronTunic() {
+  return typeof saveData !== 'undefined' && saveData
     && Array.isArray(saveData.ownedTunics) && saveData.ownedTunics.includes('goron')
     && saveData.equippedTunic === 'goron';
+}
+
+function hasDeathMountainReqs() {
+  return hasGoronRuby() && isWearingGoronTunic();
 }
 
 function unlockWorldArea(worldId, areaId) {
@@ -8050,17 +8062,18 @@ function completeWorldArea(worldId, areaId) {
   if (!prog.completedAreas.includes(areaId)) {
     prog.completedAreas.push(areaId);
   }
-  // Sequentially unlock next available area (skipping areas unlocked via Owl Statue)
-  for (let i = idx + 1; i < wDef.areas.length; i++) {
-    const nxt = wDef.areas[i];
-    if (nxt.unlockedByOwl) continue;
-    if (worldId === 'hyrule' && nxt.id === 'goron_valley' && !prog.completedAreas.includes('hyrule_field')) {
+  // Re-sync deterministic progression rules for Hyrule; sequential fallback for other worlds
+  if (worldId === 'hyrule') {
+    getWorldProgress('hyrule');
+  } else {
+    for (let i = idx + 1; i < wDef.areas.length; i++) {
+      const nxt = wDef.areas[i];
+      if (nxt.unlockedByOwl) continue;
+      if (nxt.available) {
+        unlockWorldArea(worldId, nxt.id);
+      }
       break;
     }
-    if (nxt.available) {
-      unlockWorldArea(worldId, nxt.id);
-    }
-    break;
   }
   if (worldId === 'hyrule' && !saveData.terminaUnlocked && isHyruleComplete()) {
     saveData.terminaUnlocked = true;
@@ -8213,20 +8226,24 @@ function triggerLevelClear() {
     isNewBest = true;
   }
   if (startBiomeIdx === 0) {
-    completeWorldArea('hyrule', 'kokiri_forest');
-    if (getWorldProgress('hyrule').unlockedAreas.includes('lost_woods')) {
+    if (typeof kokiriStageIdx === 'undefined' || kokiriStageIdx === 0) {
+      completeWorldArea('hyrule', 'kokiri_forest');
+    } else if (kokiriStageIdx === 1) {
       completeWorldArea('hyrule', 'lost_woods');
+    } else if (kokiriStageIdx === 2) {
+      completeWorldArea('hyrule', 'kokiri_temple');
+    } else if (kokiriStageIdx === 3) {
+      completeWorldArea('hyrule', 'kokiri_boss');
+      saveData.gohmaDefeated = true;
+      unlockWorldArea('hyrule', 'lon_lon_ranch');
     }
   } else if (startBiomeIdx === 1) {
-    if (hyruleStageIdx === 2) {
-      completeWorldArea('hyrule', 'goron_valley');
-    } else {
+    if (hyruleStageIdx === 0) {
       completeWorldArea('hyrule', 'lon_lon_ranch');
-      if (hyruleStageIdx === 1 || getWorldProgress('hyrule').unlockedAreas.includes('hyrule_field')) {
-        unlockWorldArea('hyrule', 'hyrule_field');
-        completeWorldArea('hyrule', 'hyrule_field');
-        unlockWorldArea('hyrule', 'goron_valley');
-      }
+    } else if (hyruleStageIdx === 1) {
+      completeWorldArea('hyrule', 'hyrule_field');
+    } else if (hyruleStageIdx === 2) {
+      completeWorldArea('hyrule', 'goron_valley');
     }
   }
   persistSave();
@@ -15078,17 +15095,20 @@ function renderWorldMap() {
   if (wmNodesLayerEl) {
     wmNodesLayerEl.innerHTML = '';
     wDef.areas.forEach((area) => {
-      if (area.unlockedByRuby) area.available = hasDeathMountainReqs();
       const inPrologue = !!prologueActive && (!saveData || !saveData.prologueCompleted);
-      const isUnlocked = !inPrologue && area.available && prog.unlockedAreas.includes(area.id);
+      const isDeathMtn = area.id === 'death_mountain';
+      const hasRuby = isDeathMtn ? hasGoronRuby() : false;
+      const wearingRed = isDeathMtn ? isWearingGoronTunic() : true;
+      const needsRedTunic = !inPrologue && isDeathMtn && hasRuby && !wearingRed;
+      const isUnlocked = !inPrologue && area.available && prog.unlockedAreas.includes(area.id) && (!isDeathMtn || wearingRed);
       const isVillage = area.id.endsWith('_village') || (typeof area.mode === 'string' && area.mode.endsWith('_village'));
-      const isCompleted = !inPrologue && (prog.completedAreas.includes(area.id) || (isUnlocked && isVillage));
+      const isCompleted = !inPrologue && !needsRedTunic && (prog.completedAreas.includes(area.id) || (isUnlocked && isVillage));
       const isSelected = !inPrologue && selectedArea && selectedArea.id === area.id;
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'wm-node'
-        + (isUnlocked ? ' unlocked' : ' locked')
+        + (needsRedTunic ? ' needs-tunic' : (isUnlocked ? ' unlocked' : ' locked'))
         + (inPrologue ? ' prologue-locked' : '')
         + (isCompleted ? ' completed' : '')
         + (isSelected ? ' selected' : '');
@@ -16952,7 +16972,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
       side: 'left',
       x: 126, y: 547, size: 95,
       src: window.__DEDUP_ASSETS__.d8,
-      desc: 'Goron Tunic (200 Rupees): Woven from Dodongo hide to resist extreme heat!'
+      desc: "Ahh, a red tunic! Good choice, brother! You'll be needin' one of these if ya plan on explorin' Death Mountain. The heat up there'll roast ya alive without proper protection!"
     },
     {
       id: 'red_potion',
