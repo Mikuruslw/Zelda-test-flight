@@ -4953,7 +4953,7 @@ function preloadSkullKidAudio() {
         skullKidDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { skullKidDecoding = false; });
   } catch (_) {
     skullKidDecoding = false;
   }
@@ -5068,7 +5068,7 @@ function preloadLonLonBgm() {
         lonLonBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { lonLonBgmDecoding = false; });
   } catch (_) {
     lonLonBgmDecoding = false;
   }
@@ -5149,7 +5149,7 @@ function preloadHyruleFieldBgm() {
         hyruleFieldBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { hyruleFieldBgmDecoding = false; });
   } catch (_) {
     hyruleFieldBgmDecoding = false;
   }
@@ -5230,7 +5230,7 @@ function preloadGoronValleyBgm() {
         goronValleyBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { goronValleyBgmDecoding = false; });
   } catch (_) {
     goronValleyBgmDecoding = false;
   }
@@ -5311,7 +5311,7 @@ function preloadGoronVillageBgm() {
         goronVillageBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { goronVillageBgmDecoding = false; });
   } catch (_) {
     goronVillageBgmDecoding = false;
   }
@@ -5395,7 +5395,7 @@ function preloadGoronShopBgm() {
         goronShopBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { goronShopBgmDecoding = false; });
   } catch (_) {
     goronShopBgmDecoding = false;
   }
@@ -5476,7 +5476,7 @@ function preloadGoronSumoBgm() {
         goronSumoBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { goronSumoBgmDecoding = false; });
   } catch (_) {
     goronSumoBgmDecoding = false;
   }
@@ -5685,7 +5685,7 @@ function preloadTitleBgm() {
       },
       () => { titleBgmDecoding = false; }
     ))
-    .catch(() => {});
+    .catch(() => { titleBgmDecoding = false; });
   } catch (e) {
     titleBgmDecoding = false;
   }
@@ -5866,7 +5866,7 @@ function preloadKokiriBgm() {
         kokiriBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { kokiriBgmDecoding = false; });
   } catch (_) {
     kokiriBgmDecoding = false;
   }
@@ -5954,7 +5954,7 @@ function preloadLostWoodsBgm() {
         lostWoodsBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { lostWoodsBgmDecoding = false; });
   } catch (_) {
     lostWoodsBgmDecoding = false;
   }
@@ -6041,7 +6041,7 @@ function preloadForestTempleBgm() {
         forestTempleBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { forestTempleBgmDecoding = false; });
   } catch (_) {
     forestTempleBgmDecoding = false;
   }
@@ -6122,7 +6122,7 @@ function preloadGohmaBgm() {
         gohmaBgmDecoding = false;
       }
     ))
-    .catch(() => {});
+    .catch(() => { gohmaBgmDecoding = false; });
   } catch (_) {
     gohmaBgmDecoding = false;
   }
@@ -6234,7 +6234,7 @@ function preloadMenuAudio() {
           menuBgmDecoding = false;
         }
       ))
-    .catch(() => {});
+    .catch(() => { menuBgmDecoding = false; });
     } catch (_) {
       menuBgmDecoding = false;
     }
@@ -6257,7 +6257,7 @@ function preloadMenuAudio() {
           menuBackSfxDecoding = false;
         }
       ))
-    .catch(() => {});
+    .catch(() => { menuBackSfxDecoding = false; });
     } catch (_) {
       menuBackSfxDecoding = false;
     }
@@ -6280,7 +6280,7 @@ function preloadMenuAudio() {
           menuBtnSfxDecoding = false;
         }
       ))
-    .catch(() => {});
+    .catch(() => { menuBtnSfxDecoding = false; });
     } catch (_) {
       menuBtnSfxDecoding = false;
     }
@@ -6303,7 +6303,7 @@ function preloadMenuAudio() {
           tapOpenSfxDecoding = false;
         }
       ))
-    .catch(() => {});
+    .catch(() => { tapOpenSfxDecoding = false; });
     } catch (_) {
       tapOpenSfxDecoding = false;
     }
