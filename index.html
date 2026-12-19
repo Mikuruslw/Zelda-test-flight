@@ -5260,7 +5260,7 @@ function updateGoronValleyBgm(dt = 1) {
     && startBiomeIdx === 1
     && getBiome().id === 'goron_valley';
   if (!muted && inGoronValley && audioCtx && goronValleyBgmBuffer) {
-    targetVol = 0.24 * getBgmScale();
+    targetVol = 0.65 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && goronValleyBgmBuffer) {
@@ -5344,7 +5344,7 @@ function updateGoronVillageBgm(dt = 1) {
     && !window.goronSumoMatchActive;
   const phaseReady = (typeof window === 'undefined' || performance.now() >= (window.bgmPhaseInAt || 0));
   if (!muted && inGoronVillage && phaseReady && audioCtx && goronVillageBgmBuffer) {
-    targetVol = 0.40 * getBgmScale();
+    targetVol = 0.95 * getBgmScale();
   }
 
   if (targetVol > 0.002 && audioCtx && goronVillageBgmBuffer) {
@@ -6629,10 +6629,10 @@ function applyVolumeLive() {
       hyruleFieldBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
     }
     if (goronValleyBgmGain && goronValleyBgmPlaying) {
-      goronValleyBgmGain.gain.setTargetAtTime(0.24 * bgmScale, now, 0.03);
+      goronValleyBgmGain.gain.setTargetAtTime(0.65 * bgmScale, now, 0.03);
     }
     if (goronVillageBgmGain && goronVillageBgmPlaying) {
-      goronVillageBgmGain.gain.setTargetAtTime(0.40 * bgmScale, now, 0.03);
+      goronVillageBgmGain.gain.setTargetAtTime(0.95 * bgmScale, now, 0.03);
     }
     if (goronShopBgmGain && goronShopBgmPlaying) {
       goronShopBgmGain.gain.setTargetAtTime(0.075 * bgmScale, now, 0.03);
