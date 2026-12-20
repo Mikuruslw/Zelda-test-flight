@@ -5209,7 +5209,7 @@ function updateHyruleFieldBgm(dt = 1) {
   }
 }
 
-const GORON_VALLEY_BGM_URL = "assets/assets_1_0035.mp3";
+const GORON_VALLEY_BGM_URL = "assets/asset_2_041.mp3";
 let goronValleyBgmBuffer = null;
 let goronValleyBgmDecoding = false;
 let goronValleyBgmSource = null;
@@ -5290,7 +5290,7 @@ function updateGoronValleyBgm(dt = 1) {
   }
 }
 
-const GORON_VILLAGE_BGM_URL = "assets/assets_1_0036.mp3";
+const GORON_VILLAGE_BGM_URL = "assets/asset_2_042.mp3";
 let goronVillageBgmBuffer = null;
 let goronVillageBgmDecoding = false;
 let goronVillageBgmSource = null;
@@ -5374,7 +5374,7 @@ function updateGoronVillageBgm(dt = 1) {
   }
 }
 
-const GORON_SHOP_BGM_URL = "assets/assets_1_0037.mp3";
+const GORON_SHOP_BGM_URL = "assets/asset_2_043.mp3";
 let goronShopBgmBuffer = null;
 let goronShopBgmDecoding = false;
 let goronShopBgmSource = null;
@@ -5455,7 +5455,7 @@ function updateGoronShopBgm(dt = 1) {
   }
 }
 
-const GORON_SUMO_BGM_URL = "assets/assets_1_0038.mp3";
+const GORON_SUMO_BGM_URL = "assets/asset_2_044.mp3";
 let goronSumoBgmBuffer = null;
 let goronSumoBgmDecoding = false;
 let goronSumoBgmSource = null;
@@ -5537,7 +5537,7 @@ function updateGoronSumoBgm(dt = 1) {
   }
 }
 
-const ITEM_ACQUIRED_FANFARE_URL = "assets/item_acquired_fanfare.mp3";
+const ITEM_ACQUIRED_FANFARE_URL = "assets/asset_0663.mp3";
 let itemAcquiredFanfareBuffer = null;
 let itemAcquiredFanfareDecoding = false;
 function preloadItemAcquiredFanfare() {
@@ -5580,7 +5580,7 @@ function playItemAcquiredFanfare() {
   } catch (_) {}
 }
 
-const SHOOTING_GALLERY_BGM_URL = "assets/shooting_gallery_bgm.mp3";
+const SHOOTING_GALLERY_BGM_URL = "assets/asset_2_046.mp3";
 let shootingGalleryBgmBuffer = null;
 let shootingGalleryBgmDecoding = false;
 let shootingGalleryBgmSource = null;
@@ -5665,7 +5665,7 @@ function updateShootingGalleryBgm(dt = 1) {
 
 
 
-const TITLE_BGM_URL = "assets/assets_1_0039.mp3";
+const TITLE_BGM_URL = "assets/asset_0028.mp3";
 let titleBgmBuffer = null;
 let titleBgmDecoding = false;
 let titleBgmSource = null;
@@ -6183,8 +6183,8 @@ function updateGohmaBgm(dt = 1) {
   }
 }
 
-const MENU_BGM_URL = "assets/assets_1_0040.mp3";
-const TAP_OPEN_SFX_URL = "assets/assets_1_0041.mp3";
+const MENU_BGM_URL = "assets/asset_0033.mp3";
+const TAP_OPEN_SFX_URL = "assets/asset_0034.mp3";
 let menuBgmBuffer = null;
 let menuBgmDecoding = false;
 let menuBgmSource = null;
@@ -6193,11 +6193,11 @@ let menuBgmPlaying = false;
 let menuBgmDesired = false;
 let tapOpenSfxBuffer = null;
 let tapOpenSfxDecoding = false;
-const MENU_BTN_SFX_URL = "assets/assets_1_0042.mp3";
+const MENU_BTN_SFX_URL = "assets/asset_0035.mp3";
 let pendingTapOpenSfx = false;
 let menuBtnSfxBuffer = null;
 let menuBtnSfxDecoding = false;
-const MENU_BACK_SFX_URL = "assets/assets_1_0043.mp3";
+const MENU_BACK_SFX_URL = "assets/asset_0036.mp3";
 let pendingMenuBtnSfx = false;
 let menuBackSfxBuffer = null;
 let menuBackSfxDecoding = false;
@@ -11554,7 +11554,7 @@ function renderSingleSideBackdrop(biomeObj, horizon, alpha = 1) {
   ctx.save();
   if (alpha < 1) ctx.globalAlpha = alpha;
   ctx.imageSmoothingEnabled = false;
-  if ((biomeObj.id === 'kokiri_temple' || biomeObj.id === 'kokiri_boss') && img && img.complete && img.naturalWidth > 0) {
+  if ((biomeObj.id === 'kokiri_village' || biomeObj.id === 'kokiri_lost_woods' || biomeObj.id === 'kokiri_temple' || biomeObj.id === 'kokiri_boss') && img && img.complete && img.naturalWidth > 0) {
     const drawH = LOGICAL_H - 12;
     const drawW = Math.round(drawH * (img.naturalWidth / img.naturalHeight));
     const tile = getSideImageTile(biomeObj, img, drawW, drawH);
